@@ -613,3 +613,11 @@ main figure img { border-radius: var(--radius-lg); }
 .mood-grid figure { margin: 0; }
 .mood-grid img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-lg); display: block; }
 @media (max-width: 760px) { .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Skuggor för akutrutan, knappar och kartan, som omdömena (07.12.2026) */
+.emergency { box-shadow: 6px 8px 20px rgba(var(--ink-rgb), 0.13), 2px 3px 6px rgba(var(--ink-rgb), 0.06); }
+.map img { box-shadow: 6px 8px 20px rgba(var(--ink-rgb), 0.13), 2px 3px 6px rgba(var(--ink-rgb), 0.06); }
+.btn { box-shadow: 3px 5px 12px rgba(var(--ink-rgb), 0.18), 1px 2px 4px rgba(var(--ink-rgb), 0.08); transition: background-color .2s, color .2s, box-shadow .2s, transform .2s; }
+.btn:hover { box-shadow: 4px 8px 18px rgba(var(--ink-rgb), 0.22), 1px 3px 6px rgba(var(--ink-rgb), 0.10); transform: translateY(-1px); }
+.btn:active { box-shadow: 1px 2px 5px rgba(var(--ink-rgb), 0.16); transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
