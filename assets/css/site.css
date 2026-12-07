@@ -628,3 +628,32 @@ main figure img { border-radius: var(--radius-lg); }
 .hero-lab__full.is-on { opacity: 1; }
 /* Akutrutan: alla hörn rundade (07.12.2026) */
 .emergency { border-radius: var(--radius); }
+
+/* Förslag som kliniken ska bekräfta (07.12.2026): streckad ram + liten etikett, lätt att hitta och ta bort */
+.forslag { position: relative; outline: 1px dashed rgba(var(--ink-rgb), 0.35); outline-offset: 10px; }
+.forslag-tag { display: inline-block; font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ink); background: rgba(var(--stone-rgb), 0.9); padding: 4px 10px 3px; border-radius: 999px; margin-bottom: 14px; }
+/* Aktuellt på startsidan */
+.aktuellt { background: var(--sand); padding: clamp(22px, 2.6vw, 36px); margin-top: clamp(32px, 4vw, 56px); border-radius: var(--radius); }
+.aktuellt h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 6px 0 14px; }
+.aktuellt ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 4px 40px; }
+.aktuellt li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.aktuellt li span:last-child { font-weight: 600; white-space: nowrap; }
+.aktuellt p { margin-top: 14px; }
+/* Försäkringsbolag som små etiketter */
+.chips { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { border: 1px solid var(--line); background: var(--paper); padding: 5px 12px; border-radius: 999px; font-size: 0.92rem; }
+/* Råd och vägbeskrivning som kort */
+.kort-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(20px, 2.4vw, 32px); }
+.kort { background: var(--sand); padding: clamp(20px, 2.2vw, 30px); border-radius: var(--radius); }
+.kort h3 { font-size: 1.25rem; margin-bottom: 8px; }
+.kort figure { margin: calc(-1 * clamp(20px, 2.2vw, 30px)) calc(-1 * clamp(20px, 2.2vw, 30px)) 18px; }
+.kort figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+.kort .steg { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+/* Integritetspolicy: läsbar textspalt */
+.policy { max-width: 46rem; }
+.policy h2 { font-size: clamp(1.3rem, 2vw, 1.65rem); margin: 36px 0 10px; }
+.policy p, .policy li { line-height: 1.65; }
+.policy p + p { margin-top: 10px; }
+.policy ul { margin: 10px 0 0; padding-left: 1.2em; }
+.policy li + li { margin-top: 8px; }
+.policy ul + p { margin-top: 14px; }
