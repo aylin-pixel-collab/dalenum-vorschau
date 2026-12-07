@@ -71,10 +71,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="hero-lab__stage">
         <img class="hero-lab__dog" src="assets/bilder/webbplats/IMG_2534-start.jpg" alt="Svartvitt porträtt av en svart labrador som tittar in i kameran" fetchpriority="high">
         <script>
-        /* Bildspel i heron (07.12.2026): startbilden med logotyp först, sedan två vinterbilder över hela fältet (hela djuret syns, centrerat), mjuk övertoning. Ingen växling vid "minska rörelse". Test: ?bild=1-4 */
+        /* Bildspel i heron (07.12.2026): startbilden med logotyp först, sedan två vinterbilder över hela fältet (hela djuret syns, centrerat), mjuk övertoning. Test: ?bild=1-4 */
         (function(){
           var first=document.querySelector('.hero-lab__dog'); if(!first) return;
-          if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          /* Vid "minska rörelse" i systemet byts bilden utan övertoning (CSS stänger av transition) */
           var set=['assets/bilder/djur/hero-katt-halm.jpg','assets/bilder/djur/hero-katt-grenar.jpg'];
           var stage=first.parentNode, full=[];
           set.forEach(function(src){
