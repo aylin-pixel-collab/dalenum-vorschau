@@ -71,19 +71,22 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="hero-lab__stage">
         <img class="hero-lab__dog" src="assets/bilder/webbplats/IMG_2534-start.jpg" alt="Svartvitt porträtt av en svart labrador som tittar in i kameran" fetchpriority="high">
         <script>
-        /* Bildspel i heron (07.12.2026): startbilden med logotyp först, sedan två vinterbilder över hela fältet (hela djuret syns, centrerat), mjuk övertoning. Test: ?bild=1-4 */
+        /* Bildspel i heron (07.12.2026): startbilden med logotyp först, sedan två vinterbilder över hela fältet (hela djuret syns, i mitten), mjuk övertoning. Test: ?bild=1-4 */
         (function(){
           var first=document.querySelector('.hero-lab__dog'); if(!first) return;
           /* Vid "minska rörelse" i systemet byts bilden utan övertoning (CSS stänger av transition) */
-          var set=['assets/bilder/djur/hero-katt-halm.jpg','assets/bilder/djur/hero-katt-grenar.jpg'];
+          /* Bilder som fyller hela bredden och där djuret får plats helt och i mitten (pos = dator, posm = mobil) */
+          var set=[{src:'assets/bilder/djur/hero-katt-gras-sno.jpg',pos:'50% 65%',posm:'50% 64%'},
+                   {src:'assets/bilder/djur/hero-katt-hoppar.jpg',pos:'50% 59%',posm:'50% 55%'}];
+          var mob=matchMedia('(max-width: 620px)');
           var stage=first.parentNode, full=[];
-          set.forEach(function(src){
-            /* Hela bilden syns (contain), centrerad; samma bild suddig bakom fyller ytan */
+          set.forEach(function(s){
             var box=document.createElement('div'); box.className='hero-lab__full'; box.setAttribute('aria-hidden','true');
-            box.style.setProperty('--bg','url("'+new URL(src,location.href).href+'")');
-            var im=document.createElement('img'); im.alt=''; im.decoding='async'; im.src=src;
+            var im=document.createElement('img'); im.alt=''; im.decoding='async'; im.src=s.src; im._s=s;
             box.appendChild(im); box._img=im; stage.appendChild(box); full.push(box);
           });
+          function place(){ full.forEach(function(b){ b._img.style.objectPosition=mob.matches?b._img._s.posm:b._img._s.pos; }); }
+          place(); if(mob.addEventListener) mob.addEventListener('change',place);
           var k=0, n=full.length+1, q=parseInt(new URLSearchParams(location.search).get('bild'),10);
           function show(i){
             var old=k>0?full[k-1]:null; k=i;
