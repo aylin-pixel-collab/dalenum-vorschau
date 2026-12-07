@@ -71,16 +71,32 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="hero-lab__stage">
         <img class="hero-lab__dog" src="assets/bilder/webbplats/IMG_2534-start.jpg" alt="Svartvitt porträtt av en svart labrador som tittar in i kameran" fetchpriority="high">
         <script>
-        /* Vinterutkast 07.12.2026: slumpad hero-bild vid varje sidvisning, ingen animation. Testa en viss bild med ?bild=1, 2 eller 3. */
+        /* Bildspel i heron (07.12.2026): startbilden med logotyp först, sedan två vinterbilder över hela fältet (hela djuret syns, centrerat), mjuk övertoning. Ingen växling vid "minska rörelse". Test: ?bild=1-4 */
         (function(){
-          var img=document.querySelector('.hero-lab__dog'); if(!img) return;
-          var set=[null,
-            {src:'assets/bilder/vinter/hero-valp-i-sno.jpg',alt:'Svart labrador i djup snö, med snö på nosen',pos:'50% 42%'},
-            {src:'assets/bilder/vinter/hero-labrador-blick.jpg',alt:'Svart labrador som tittar upp mot himlen',pos:'42% 22%'}];
-          var q=parseInt(new URLSearchParams(location.search).get('bild'),10);
-          var i=(q>=1&&q<=set.length)?q-1:Math.floor(Math.random()*set.length);
-          var s=set[i]; if(!s) return;
-          img.src=s.src; img.alt=s.alt; img.style.objectPosition=s.pos;
+          var first=document.querySelector('.hero-lab__dog'); if(!first) return;
+          if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var set=['assets/bilder/djur/hero-katt-halm.jpg','assets/bilder/djur/hero-katt-grenar.jpg'];
+          var stage=first.parentNode, full=[];
+          set.forEach(function(src){
+            /* Hela bilden syns (contain), centrerad; samma bild suddig bakom fyller ytan */
+            var box=document.createElement('div'); box.className='hero-lab__full'; box.setAttribute('aria-hidden','true');
+            box.style.setProperty('--bg','url("'+new URL(src,location.href).href+'")');
+            var im=document.createElement('img'); im.alt=''; im.decoding='async'; im.src=src;
+            box.appendChild(im); box._img=im; stage.appendChild(box); full.push(box);
+          });
+          var k=0, n=full.length+1, q=parseInt(new URLSearchParams(location.search).get('bild'),10);
+          function show(i){
+            var old=k>0?full[k-1]:null; k=i;
+            if(i===0){ if(old) old.classList.remove('is-on'); return; }
+            var im=full[i-1]; stage.appendChild(im); void im.offsetWidth; im.classList.add('is-on');
+            if(old) setTimeout(function(){ old.classList.remove('is-on'); },1500);
+          }
+          if(q>=2&&q<=n) show(q-1);
+          setInterval(function(){
+            if(document.hidden) return;
+            var nx=(k+1)%n; if(nx>0 && !(full[nx-1]._img.complete && full[nx-1]._img.naturalWidth)) return;
+            show(nx);
+          },6000);
         })();
         </script>
         <div class="hero-lab__logo lockup" role="img" aria-label="Dalénum Veterinärklinik">
