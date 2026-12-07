@@ -540,3 +540,70 @@ p + p { margin-top: 1em; }
   .footer-claim { margin-left: auto; margin-right: auto; }
   .site-footer .social-list { padding-left: 0; width: max-content; margin-left: auto; margin-right: auto; align-items: flex-start; }
 }
+
+/* Toppremsa: öppettider och telefon (07.12.2026) */
+:root { --topbar-h: 36px; }
+html { scroll-padding-top: calc(var(--header-h) + var(--topbar-h) + 16px); }
+.topbar { background: var(--sand); border-bottom: 1px solid var(--line); color: var(--ink); font-size: 0.86rem; letter-spacing: 0.01em; }
+.topbar__inner { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--side); height: var(--topbar-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; white-space: nowrap; }
+.topbar p { margin: 0; }
+.topbar__label { font-weight: 600; margin-right: 6px; }
+.topbar__short, .topbar__ring { display: none; }
+.topbar__akut { color: var(--muted); margin-right: 6px; }
+.topbar__tel { font-weight: 700; font-size: 0.95rem; text-decoration: none; border-bottom: 1px solid currentColor; }
+.mobile-menu { inset: calc(var(--header-h) + var(--topbar-h)) 0 0 0; }
+@media (max-width: 760px) {
+  .topbar__akut { display: none; }
+  .topbar__ring { display: inline; margin-right: 4px; }
+}
+@media (max-width: 620px) {
+  :root { --topbar-h: 34px; }
+  .topbar { font-size: 0.8rem; }
+  .topbar__label, .topbar__long { display: none; }
+  .topbar__short { display: inline; }
+}
+
+/* Startsida: tre förtroendepunkter under välkomsten (07.12.2026) */
+.trust { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: clamp(24px, 3vw, 32px) 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(24px, 4vw, 64px); }
+.trust b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.25rem, 1.6vw, 1.5rem); color: var(--ink); margin-bottom: 10px; }
+.trust span { color: var(--muted); }
+@media (max-width: 760px) { .trust { grid-template-columns: minmax(0, 1fr); } }
+.reviews-insta { margin-left: clamp(20px, 3vw, 40px); }
+@media (max-width: 620px) { .reviews-insta { display: inline-block; margin: 20px 0 0; } }
+
+/* Mjukt rundade hörn (07.12.2026) */
+:root { --radius: 6px; --radius-lg: 10px; }
+.btn, .header-actions .btn, .nav .btn { border-radius: var(--radius); }
+.hero-lab__stage, .hero img, .facade-img img, .clinic-grid img, .find__media, .find__media img,
+.duo img, .trio img, .person img, .mosaic img, .media-split img { border-radius: var(--radius-lg); }
+.find__media { overflow: hidden; }
+.review figure, .note-box { border-radius: var(--radius-lg); }
+.emergency { border-radius: 0 var(--radius) var(--radius) 0; }
+.skip:focus { border-radius: var(--radius); }
+
+/* Omdömen: ingen svart linje, mjuk skugga höger/nedåt, guldstjärnor (07.12.2026) */
+:root { --gold: #A8823C; }
+.review figure { border-top: 0; box-shadow: 6px 8px 20px rgba(var(--ink-rgb), 0.13), 2px 3px 6px rgba(var(--ink-rgb), 0.06); }
+.review__stars { color: var(--gold); }
+
+/* Vinterutkast: stämningsbilder (07.12.2026) */
+.mood { margin: 0; }
+.mood img { width: 100%; object-fit: cover; border-radius: var(--radius-lg); display: block; }
+.mood--band { margin-top: clamp(40px, 5vw, 72px); }
+.mood--band img { height: clamp(240px, 32vw, 520px); object-position: 50% 62%; }
+.mood--head { margin-top: clamp(24px, 3vw, 40px); }
+.mood--head img { height: clamp(200px, 24vw, 380px); }
+.faq-teaser--bild .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: clamp(32px, 5vw, 88px); align-items: start; }
+.faq-teaser--bild .section-head { grid-column: 1 / -1; }
+.faq-teaser--bild .faq-teaser__list, .faq-teaser--bild .more { grid-column: 1; }
+.faq-teaser--bild .faq-bild { grid-column: 2; grid-row: 2 / span 2; margin: clamp(28px, 3.5vw, 48px) 0 0; }
+.faq-bild img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: var(--radius-lg); }
+@media (max-width: 900px) {
+  .faq-teaser--bild .wrap { grid-template-columns: minmax(0, 1fr); }
+  .faq-teaser--bild .faq-bild { grid-column: 1; grid-row: auto; max-width: 420px; }
+}
+.mood--side { margin-top: clamp(28px, 3vw, 40px); }
+.mood--side img { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) { .mood--side { display: none; } }
+/* Rundade hörn även för alla övriga bilder i innehållet (bannerbilder, karta, galleri) */
+main figure img { border-radius: var(--radius-lg); }

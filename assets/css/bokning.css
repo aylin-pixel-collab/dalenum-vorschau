@@ -65,3 +65,7 @@
 
 @media (max-width: 900px) { .bf-layout { grid-template-columns: minmax(0, 1fr); } .bf-wrap { max-width: none; } }
 @media (max-width: 620px) { .bf-grid { grid-template-columns: minmax(0, 1fr); } .bf-actions .btn { width: 100%; } }
+
+/* Mjukt rundade hörn (07.12.2026) */
+.bf input[type="text"], .bf input[type="email"], .bf input[type="tel"], .bf textarea, .bf .bf-choice { border-radius: var(--radius, 6px); }
+.bf-akut { border-radius: 0 var(--radius, 6px) var(--radius, 6px) 0; }

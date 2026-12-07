@@ -25,6 +25,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <a class="skip" href="#innehall">Hoppa till innehållet</a>
 
 <header class="site-header">
+  <div class="topbar">
+    <div class="topbar__inner">
+      <p class="topbar__hours"><span class="topbar__label">Öppettider</span> <span class="topbar__long">Mån–Tors 08.00–17.00 <span aria-hidden="true">·</span> Fre 08.00–16.30</span><span class="topbar__short">Mån–Tors 8–17 · Fre 8–16.30</span></p>
+      <p class="topbar__call"><span class="topbar__akut">Akut sjukt djur? Ring innan du kommer:</span><span class="topbar__ring">Ring</span> <a class="topbar__tel" href="#" data-forslag-av aria-disabled="true" title="Avstängt i designförslaget">08-86 10 10</a></p>
+    </div>
+  </div>
   <div class="wrap">
     <a class="brandmark" href="index.html" aria-label="Dalénum Veterinärklinik – startsida"><b>Dalénum</b><small>Veterinärklinik</small></a>
     <nav class="nav" aria-label="Huvudmeny">
@@ -64,6 +70,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="hero-lab__frame">
       <div class="hero-lab__stage">
         <img class="hero-lab__dog" src="assets/bilder/webbplats/IMG_2534-start.jpg" alt="Svartvitt porträtt av en svart labrador som tittar in i kameran" fetchpriority="high">
+        <script>
+        /* Vinterutkast 07.12.2026: slumpad hero-bild vid varje sidvisning, ingen animation. Testa en viss bild med ?bild=1, 2 eller 3. */
+        (function(){
+          var img=document.querySelector('.hero-lab__dog'); if(!img) return;
+          var set=[null,
+            {src:'assets/bilder/vinter/hero-valp-i-sno.jpg',alt:'Svart labrador i djup snö, med snö på nosen',pos:'50% 42%'},
+            {src:'assets/bilder/vinter/hero-labrador-blick.jpg',alt:'Svart labrador som tittar upp mot himlen',pos:'42% 22%'}];
+          var q=parseInt(new URLSearchParams(location.search).get('bild'),10);
+          var i=(q>=1&&q<=set.length)?q-1:Math.floor(Math.random()*set.length);
+          var s=set[i]; if(!s) return;
+          img.src=s.src; img.alt=s.alt; img.style.objectPosition=s.pos;
+        })();
+        </script>
         <div class="hero-lab__logo lockup" role="img" aria-label="Dalénum Veterinärklinik">
           <img src="assets/logo/web/png/dalenum-symbol-tunn-midnight.png" alt="">
           <span class="wordmark">Dalénum<br>Veterinärklinik</span>
@@ -85,6 +104,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           </div>
         </div>
       </div>
+      <ul class="trust" aria-label="Därför Dalénum Veterinärklinik">
+        <li><b>Ingen akutavgift</b> <span>Vi tar emot akuta fall utan extra avgift.</span></li>
+        <li><b>Samma personal</b> <span>Du möter samma personal vid varje besök.</span></li>
+        <li><b>Diagnostik på plats</b> <span>Eget laboratorium, ultraljud och digital röntgen.</span></li>
+      </ul>
+      <figure class="mood mood--band">
+        <img src="assets/bilder/vinter/vinterskog-vag.jpg" alt="Snötäckt skogsväg mellan höga träd en vintermorgon" loading="lazy">
+      </figure>
     </div>
   </section>
 
@@ -100,6 +127,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <p>Vi hoppas att ni kommer att trivas lika bra hos oss som vi redan gör. Välkommen!</p>
         </div>
         <p class="signature">Christin &amp; Michelle<small>Veterinärer och klinikägare</small></p>
+        <div class="duo">
+          <figure><img src="assets/bilder/webbplats/IMG_0149-scaled-e1785272266177.jpg" alt="Porträtt av Christin" loading="lazy"><figcaption>Christin</figcaption></figure>
+          <figure><img src="assets/bilder/webbplats/IMG_0149-2-e1785272308948.jpg" alt="Porträtt av Michelle" loading="lazy"><figcaption>Michelle</figcaption></figure>
+        </div>
         <div class="actions"><a class="link-arrow" href="team.html">Lär känna hela vårt team →</a></div>
       </div>
     </div>
@@ -167,6 +198,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="reviews-foot">
         <p class="small">Källa: Google. Urval hämtat i oktober 2026 – visas oförändrat och uppdateras inte automatiskt.</p>
         <a class="link-arrow" href="https://www.google.com/maps?cid=2888605919208171122" target="_blank" rel="noopener">Läs fler recensioner på Google ↗<span class="visually-hidden"> (öppnas i ny flik)</span></a>
+        <a class="link-arrow reviews-insta" href="https://www.instagram.com/dalenumveterinarklinik/" target="_blank" rel="noopener">Följ oss på Instagram ↗<span class="visually-hidden"> (öppnas i ny flik)</span></a>
       </div>
     </div>
   </section>
