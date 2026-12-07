@@ -93,7 +93,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
   <section class="section" aria-label="Gården och entrén" style="padding-top:0">
     <div class="wrap">
-      <figure style="margin:0"><picture><source media="(max-width: 620px)" srcset="assets/bilder/klinik/dalenum-gard-entre-mobil.jpg" width="1200" height="900"><img src="assets/bilder/klinik/dalenum-gard-entre.jpg" alt="Gården vid Agavägen 50 med Dalénum Veterinärkliniks logotyp, klinikens entré till höger och en svart labrador vid dörren" width="2400" height="960" loading="lazy" style="display:block;width:100%;height:auto"></picture></figure>
+      <figure class="bildspel" style="margin:0"><picture><source media="(max-width: 620px)" srcset="assets/bilder/klinik/dalenum-gard-entre-mobil.jpg" width="1200" height="900"><img src="assets/bilder/klinik/dalenum-gard-entre.jpg" alt="Gården vid Agavägen 50 med Dalénum Veterinärkliniks logotyp, klinikens entré till höger och en svart labrador vid dörren" width="2400" height="960" loading="lazy" style="display:block;width:100%;height:auto"></picture></figure>
+      <script>
+      /* Bildspel på gården (07.12.2026): först bilden med logotypen, sedan fler bilder från Dalénum med mjuk övertoning. Test: ?bild=1-5 */
+      (function(){
+        var fig=document.querySelector('figure.bildspel'); if(!fig) return;
+        var d='assets/bilder/klinik/', set=['dalenum-fasad','dalenum-gang-hund','dalenum-gata-ek','dalenum-gata-lind'];
+        var mob=matchMedia('(max-width: 620px)'), full=[];
+        set.forEach(function(n){
+          var box=document.createElement('div'); box.className='hero-lab__full'; box.setAttribute('aria-hidden','true');
+          var im=document.createElement('img'); im.alt=''; im.decoding='async'; im._n=n;
+          box.appendChild(im); box._img=im; fig.appendChild(box); full.push(box);
+        });
+        function place(){ full.forEach(function(b){ b._img.src=d+b._img._n+(mob.matches?'-mobil':'')+'.jpg'; }); }
+        place(); if(mob.addEventListener) mob.addEventListener('change',place);
+        var k=0, n=full.length+1, q=parseInt(new URLSearchParams(location.search).get('bild'),10);
+        function show(i){
+          var old=k>0?full[k-1]:null; k=i;
+          if(i===0){ if(old) old.classList.remove('is-on'); return; }
+          var b=full[i-1]; fig.appendChild(b); void b.offsetWidth; b.classList.add('is-on');
+          if(old) setTimeout(function(){ old.classList.remove('is-on'); },1500);
+        }
+        if(q>=2&&q<=n) show(q-1);
+        setInterval(function(){
+          if(document.hidden) return;
+          var nx=(k+1)%n; if(nx>0 && !(full[nx-1]._img.complete && full[nx-1]._img.naturalWidth)) return;
+          show(nx);
+        },6000);
+      })();
+      </script>
     </div>
   </section>
 
