@@ -76,8 +76,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           var first=document.querySelector('.hero-lab__dog'); if(!first) return;
           /* Vid "minska rörelse" i systemet byts bilden utan övertoning (CSS stänger av transition) */
           /* Bilder som fyller hela bredden och där djuret får plats helt och i mitten (pos = dator, posm = mobil) */
-          var set=[{src:'assets/bilder/djur/hero-katt-gras-sno.jpg',pos:'50% 65%',posm:'50% 64%'},
-                   {src:'assets/bilder/djur/hero-katt-hoppar.jpg',pos:'50% 59%',posm:'50% 55%'}];
+          var set=[{src:'assets/bilder/djur/hero-katt-gras-sno.jpg',pos:'50% 60%',posm:'50% 60%'},
+                   {src:'assets/bilder/djur/hero-katt-hoppar.jpg',pos:'50% 50%',posm:'50% 50%'}];
           var mob=matchMedia('(max-width: 620px)');
           var stage=first.parentNode, full=[];
           set.forEach(function(s){
