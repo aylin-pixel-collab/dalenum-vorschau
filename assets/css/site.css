@@ -628,7 +628,3 @@ main figure img { border-radius: var(--radius-lg); }
 .hero-lab__full.is-on { opacity: 1; }
 /* Akutrutan: alla hörn rundade (07.12.2026) */
 .emergency { border-radius: var(--radius); }
-
-/* Bildspel på gården (FAQ, 07.12.2026): samma övertoning som i heron, rundade hörn som bilden */
-.bildspel { position: relative; overflow: hidden; border-radius: 10px; }
-.bildspel .hero-lab__full { border-radius: 10px; }
